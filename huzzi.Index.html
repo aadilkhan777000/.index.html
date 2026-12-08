@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday HIZZU ❤️</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Pacifico&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #100b2e, #45105d, #a21b69);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+            padding: 35px 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .heading {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(35px, 7vw, 65px);
+            color: #ffd6e9;
+            text-shadow: 0 0 20px #ff4f9a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #ffe4f1;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .gift-section {
+            margin: 65px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gift {
+            width: 170px;
+            height: 150px;
+            position: relative;
+            cursor: pointer;
+            animation: shake 1.5s infinite;
+            border: none;
+            background: none;
+        }
+
+        .box {
+            position: absolute;
+            width: 150px;
+            height: 100px;
+            bottom: 0;
+            left: 10px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ff5b99, #e90063);
+            box-shadow: 0 15px 35px #0008;
+        }
+
+        .box::before {
+            content: "";
+            position: absolute;
+            width: 25px;
+            height: 100%;
+            left: 62px;
+            background: #ffdf76;
+        }
+
+        .lid {
+            position: absolute;
+            width: 170px;
+            height: 32px;
+            bottom: 95px;
+            left: 0;
+            border-radius: 8px;
+            background: #ff8ab6;
+            transition: 1s;
+            z-index: 2;
+        }
+
+        .lid::before {
+            content: "";
+            position: absolute;
+            width: 25px;
+            height: 100%;
+            left: 72px;
+            background: #ffdf76;
+        }
+
+        .bow {
+            position: absolute;
+            font-size: 50px;
+            top: -35px;
+            left: 58px;
+            z-index: 3;
+            transition: 1s;
+        }
+
+        .gift.open .lid {
+            transform: translate(-30px, -100px) rotate(-25deg);
+        }
+
+        .gift.open .bow {
+            transform: translate(-30px, -100px) rotate(-25deg);
+            opacity: 0;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: rotate(0);
+            }
+
+            25% {
+                transform: rotate(-5deg);
+            }
+
+            75% {
+                transform: rotate(5deg);
+            }
+        }
+
+        .open-text {
+            margin-top: 25px;
+            color: #ffd6e9;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .5;
+            }
+        }
+
+        /* SURPRISE */
+
+        #surprise {
+            display: none;
+            animation: reveal 1.5s ease;
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(28px, 5vw, 42px);
+            color: #ffd6e9;
+            margin: 30px 0 20px;
+            text-shadow: 0 0 15px #ff4f9a;
+        }
+
+        .photo-frame {
+            display: inline-block;
+            padding: 9px;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #ff4f91, #ffdc8b, #d18bff);
+            box-shadow: 0 0 35px #ff4f9180;
+            margin: 20px 0;
+        }
+
+        .photo {
+            width: 280px;
+            max-width: 75vw;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+        }
+
+        .message {
+            margin: 30px auto;
+            max-width: 650px;
+            padding: 30px 22px;
+            border: 1px solid #ffffff35;
+            border-radius: 22px;
+            background: #ffffff12;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 35px #0003;
+            line-height: 2;
+        }
+
+        .message h2 {
+            color: #ffb9d7;
+            margin-bottom: 15px;
+        }
+
+        .message p {
+            color: #ffeaf3;
+            font-size: 15px;
+        }
+
+        .highlight {
+            color: #ffb4d4;
+            font-weight: bold;
+        }
+
+        /* VIDEO */
+
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px auto;
+        }
+
+        .video-card {
+            background: #ffffff12;
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px solid #ffffff30;
+        }
+
+        .video-card h3 {
+            color: #ffd6e9;
+            margin-bottom: 15px;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 14px;
+            background: #000;
+        }
+
+        /* BUTTON */
+
+        .replay {
+            padding: 13px 30px;
+            margin: 30px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #ff4f91, #ff8a65);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 20px #ff4f9166;
+            transition: .3s;
+        }
+
+        .replay:hover {
+            transform: scale(1.08);
+        }
+
+        /* HEARTS */
+
+        .heart {
+            position: fixed;
+            bottom: -40px;
+            z-index: 10;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* BALLOONS */
+
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            font-size: 45px;
+            z-index: 1;
+            pointer-events: none;
+            animation: fly linear forwards;
+        }
+
+        @keyframes fly {
+            to {
+                transform: translateY(-120vh) rotate(25deg);
+            }
+        }
+
+        /* CONFETTI */
+
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 9px;
+            height: 14px;
+            z-index: 15;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(800deg);
+                opacity: 0;
+            }
+        }
+
+        .footer {
+            padding: 30px 10px;
+            color: #ffd6e9;
+            font-size: 13px;
+        }
+
+        @media(max-width: 500px) {
+            .photo {
+                height: 350px;
+            }
+
+            .message {
+                padding: 22px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="heading">Happy Birthday</h1>
+        <h1 class="heading">HIZZU ❤️</h1>
+
+        <p class="subtitle">
+            TODAY IS YOUR SPECIAL DAY ✨
+        </p>
+
+        <!-- GIFT BOX -->
+
+        <div class="gift-section" id="giftSection">
+
+            <button class="gift" id="gift" onclick="openGift()">
+
+                <div class="bow">🎀</div>
+
+                <div class="lid"></div>
+
+                <div class="box"></div>
+
+            </button>
+
+            <p class="open-text" id="openText">
+                🎁 Click Here To Open Your Gift 🎁
+            </p>
+
+        </div>
+
+        <!-- BIRTHDAY SURPRISE -->
+
+        <div id="surprise">
+
+            <h1 class="section-title">
+                🎉 Surprise HIZZU! 🎉
+            </h1>
+
+            <!-- PHOTO -->
+
+            <div class="photo-frame">
+
+                <img src="Screenshot_2026-12-08-07-16-52-454_com.instagram.android-edit.jpg" class="photo" alt="HIZZU">
+
+            </div>
+
+            <!-- BIRTHDAY WISHES -->
+
+            <div class="message">
+
+                <h2>Dear HIZZU ❤️</h2>
+
+                <p>
+                    Today is all about celebrating you! 🎂
+                    <br><br>
+
+                    May your life be filled with happiness,
+                    success, laughter and beautiful memories.
+                    <br><br>
+
+                    May every dream you have come true.
+                    Keep smiling, keep shining and always
+                    believe in yourself.
+                    <br><br>
+
+                    Thank you for being such a wonderful friend.
+                    <br><br>
+
+                    <span class="highlight">
+                        Wishing you an amazing birthday! ❤️
+                    </span>
+                </p>
+
+                <h2 style="margin-top:20px;">
+                    HAPPY BIRTHDAY HIZZU! 🥳
+                </h2>
+
+            </div>
+
+            <!-- VIDEOS -->
+
+            <h1 class="section-title">
+                🎥 Special Memories
+            </h1>
+
+            <div class="video-container">
+
+                <div class="video-card">
+
+                    <h3>💖 Special Video 1</h3>
+
+                    <video controls playsinline preload="metadata">
+                        <source src="ed5ca3cd-b1cd-48ea-a27c-702c490d482f.mp4" type="video/mp4">
+                    </video>
+
+                </div>
+
+                <div class="video-card">
+
+                    <h3>🌟 Special Video 2</h3>
+
+                    <video controls playsinline preload="metadata">
+                        <source src="ed5ca3cd-b1cd-48ea-a27c-702c490d482f.mp4" type="video/mp4">
+                    </video>
+
+                </div>
+
+            </div>
+
+            <h1 class="section-title">
+                🎂 Enjoy Your Day! ❤️
+            </h1>
+
+            <button class="replay" onclick="replayGift()">
+                🎁 Replay Surprise
+            </button>
+
+        </div>
+
+        <div class="footer">
+            Made with friendship ❤️ Just For HIZZU
+            <br>
+            © Birthday Special Celebration
+        </div>
+
+    </div>
+
+    <script>
+
+        /* OPEN GIFT */
+
+        function openGift() {
+
+            const gift = document.getElementById("gift");
+
+            gift.classList.add("open");
+
+            document.getElementById("openText").innerHTML =
+                "✨ Your Surprise Is Coming! ✨";
+
+            setTimeout(() => {
+
+                document.getElementById("giftSection").style.display = "none";
+
+                document.getElementById("surprise").style.display = "block";
+
+                launchHearts();
+
+                launchBalloons();
+
+                launchConfetti();
+
+                document.getElementById("surprise").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }, 1000);
+
+        }
+
+        /* HEART ANIMATION */
+
+        function launchHearts() {
+
+            const symbols = ["❤️", "💕", "💖", "💗", "💝", "✨"];
+
+            for (let i = 0; i < 50; i++) {
+
+                let heart = document.createElement("div");
+
+                heart.className = "heart";
+
+                heart.innerHTML =
+                    symbols[Math.floor(Math.random() * symbols.length)];
+
+                heart.style.left = Math.random() * 100 + "vw";
+
+                heart.style.fontSize = (20 + Math.random() * 25) + "px";
+
+                heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 8000);
+
+            }
+
+        }
+
+        /* BALLOON ANIMATION */
+
+        function launchBalloons() {
+
+            const colors = ["🎈", "🎈", "🎈", "🎉"];
+
+            for (let i = 0; i < 25; i++) {
+
+                let balloon = document.createElement("div");
+
+                balloon.className = "balloon";
+
+                balloon.innerHTML =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                balloon.style.left = Math.random() * 100 + "vw";
+
+                balloon.style.animationDuration =
+                    (5 + Math.random() * 5) + "s";
+
+                balloon.style.animationDelay = Math.random() * 2 + "s";
+
+                document.body.appendChild(balloon);
+
+                setTimeout(() => balloon.remove(), 12000);
+
+            }
+
+        }
+
+        /* CONFETTI ANIMATION */
+
+        function launchConfetti() {
+
+            const colors = [
+                "#ff4f91",
+                "#ffd700",
+                "#00e5ff",
+                "#ffffff",
+                "#b388ff",
+                "#7cff6b"
+            ];
+
+            for (let i = 0; i < 150; i++) {
+
+                let piece = document.createElement("div");
+
+                piece.className = "confetti";
+
+                piece.style.left = Math.random() * 100 + "vw";
+
+                piece.style.background =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                piece.style.animationDuration =
+                    (3 + Math.random() * 4) + "s";
+
+                piece.style.animationDelay = Math.random() * 2 + "s";
+
+                document.body.appendChild(piece);
+
+                setTimeout(() => piece.remove(), 8000);
+
+            }
+
+        }
+
+        /* REPLAY */
+
+        function replayGift() {
+
+            document.querySelectorAll("video").forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+            });
+
+            document.getElementById("surprise").style.display = "none";
+
+            document.getElementById("giftSection").style.display = "flex";
+
+            document.getElementById("gift").classList.remove("open");
+
+            document.getElementById("openText").innerHTML =
+                "🎁 Click Here To Open Your Gift 🎁";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
